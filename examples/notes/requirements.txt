@@ -1,0 +1,4 @@
+# The provider's dependencies, one per line.
+tasx>=0.0.6
+tasc-common>=0.0.8
+pydantic-settings

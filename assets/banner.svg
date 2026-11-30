@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 300" width="1200" height="300" role="img" aria-label="Custom Task Providers — Give Althea new tasks with a few lines of Python">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0c1416"/>
+      <stop offset="0.55" stop-color="#122024"/>
+      <stop offset="1" stop-color="#0c1416"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.18" cy="0.5" r="0.55">
+      <stop offset="0" stop-color="#8ab5b5" stop-opacity="0.18"/>
+      <stop offset="1" stop-color="#8ab5b5" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="1200" height="300" rx="16" fill="url(#bg)"/>
+  <rect width="1200" height="300" rx="16" fill="url(#glow)"/>
+  <rect x="0.5" y="0.5" width="1199" height="299" rx="15.5" fill="none" stroke="#8ab5b5" stroke-opacity="0.25"/>
+
+  <!-- Mark: Althea (the white node) calling three tasks of a provider; the dashed one is the task you add -->
+  <g>
+    <g stroke="#8ab5b5" stroke-width="3" stroke-opacity="0.6" fill="none">
+      <path d="M118,150 C170,150 170,82 222,82"/>
+      <path d="M118,150 L222,150"/>
+      <path d="M118,150 C170,150 170,218 222,218" stroke-dasharray="9 7"/>
+    </g>
+    <circle cx="96" cy="150" r="24" fill="#ffffff"/>
+    <rect x="222" y="62" width="58" height="40" rx="8" fill="#8ab5b5"/>
+    <rect x="222" y="130" width="58" height="40" rx="8" fill="#b8d4d4"/>
+    <rect x="222" y="198" width="58" height="40" rx="8" fill="none" stroke="#8ab5b5" stroke-width="3" stroke-dasharray="9 7" opacity="0.8"/>
+    <path d="M251,208 v20 M241,218 h20" stroke="#b8d4d4" stroke-width="3" stroke-linecap="round"/>
+  </g>
+
+  <g font-family="'Helvetica Neue', Helvetica, Arial, sans-serif">
+    <text x="340" y="140" font-size="58" font-weight="700" fill="#ffffff" letter-spacing="0.5">Custom Task Providers</text>
+    <text x="342" y="188" font-size="24" fill="#b8d4d4">Give Althea new tasks with a few lines of Python</text>
+    <text x="342" y="236" font-size="20" fill="#8ab5b5" opacity="0.8">plain functions · no-LLM search · background tasks · per-user data</text>
+  </g>
+</svg>

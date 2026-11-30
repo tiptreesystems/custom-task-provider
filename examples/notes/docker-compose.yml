@@ -1,0 +1,31 @@
+services:
+  notes-provider:
+    build: .
+    env_file: .env
+    # Overrides any local-run host and port in .env, to match the ports and healthcheck.
+    environment:
+      NOTES_PROVIDER_HOST: 0.0.0.0
+      NOTES_PROVIDER_PORT: 4910
+    ports:
+      # Only this machine reaches the port unless NOTES_PROVIDER_HOST_BIND=0.0.0.0;
+      # ngrok uses the compose network instead.
+      - "${NOTES_PROVIDER_HOST_BIND:-127.0.0.1}:${NOTES_PROVIDER_HOST_PORT:-4910}:4910"
+    volumes:
+      - notes-data:/app/data
+    restart: unless-stopped
+
+  # Started only with `docker compose --profile ngrok up`, for a machine without a public address.
+  ngrok:
+    profiles: [ngrok]
+    image: ngrok/ngrok:3
+    command: ["http", "notes-provider:4910", "--url", "${NOTES_PROVIDER_BASE_URL}"]
+    environment:
+      NGROK_AUTHTOKEN: ${NGROK_AUTHTOKEN:-}
+    # Waits for the provider to answer /health, so ngrok never forwards to it while it starts.
+    depends_on:
+      notes-provider:
+        condition: service_healthy
+    restart: unless-stopped
+
+volumes:
+  notes-data:
